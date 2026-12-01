@@ -260,7 +260,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const overlay = root.querySelector('[data-yt-plus-overlay]');
         const playBtns = root.querySelectorAll('[data-yt-play]');
         const plusBtn = root.querySelector('[data-yt-plus]');
-        const videoId = 'P4EXeRWgNtw';
+        const videoId = 'FGZN4CZenyQ';
 
         const playVideo = () => {
             if (!stage || stage.dataset.playing === '1') return;
@@ -268,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
             stage.innerHTML = '';
             const iframe = document.createElement('iframe');
             iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
-            iframe.title = 'ShiftIQ YouTube';
+            iframe.title = 'ShiftIQ — About the Product';
             iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
             iframe.allowFullscreen = true;
             iframe.setAttribute('frameborder', '0');

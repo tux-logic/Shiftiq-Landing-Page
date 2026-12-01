@@ -4188,20 +4188,45 @@ footer {
 
 .yt-showcase__caption {
     position: absolute;
-    inset: 0;
     display: flex;
     align-items: center;
-    justify-content: center;
-    text-align: center;
+    gap: 14px;
+    top: 28px;
+    left: 30px;
+    max-width: min(520px, calc(100% - 60px));
     color: #fff;
-    font-size: clamp(1.2rem, 2.4vw, 1.7rem);
-    font-weight: 500;
-    line-height: 1.4;
+    font-size: clamp(1rem, 2vw, 1.35rem);
+    font-weight: 700;
+    line-height: 1.2;
     margin: 0;
-    padding: 0 24px;
-    z-index: 1;
+    padding: 12px 18px 12px 13px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 16px;
+    background: rgba(10, 27, 41, 0.62);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(12px);
+    z-index: 2;
     pointer-events: none;
     animation: ytCaptionIn 0.7s ease both;
+}
+
+.yt-showcase__caption::before {
+    content: '';
+    flex: 0 0 4px;
+    align-self: stretch;
+    min-height: 28px;
+    border-radius: 999px;
+    background: var(--primary-orange);
+}
+
+@media (max-width: 767px) {
+    .yt-showcase__caption {
+        top: 16px;
+        left: 16px;
+        max-width: calc(100% - 32px);
+        padding: 10px 13px 10px 10px;
+        border-radius: 13px;
+    }
 }
 
 .yt-showcase.is-plus-open .yt-showcase__caption {
@@ -4476,6 +4501,11 @@ footer {
 
 .team-equipo-lead {
     max-width: 650px;
+}
+
+.team-equipo-card__name {
+    font-size: clamp(0.82rem, 1.15vw, 1rem);
+    line-height: 1.3;
 }
 
 .team-equipo-rule {
@@ -4761,6 +4791,276 @@ footer {
     transform: translateY(var(--word-y, 0.42em));
     filter: blur(var(--word-blur, 0.16em));
     will-change: opacity, transform, filter;
+}
+
+.team-videos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 56px;
+}
+
+.team-video-card {
+    overflow: hidden;
+    text-align: left;
+    background: #fff;
+    border: 1px solid #e7ebf0;
+    border-radius: 20px;
+    box-shadow: 0 16px 40px rgba(17, 36, 51, 0.08);
+}
+
+.team-video-card--product {
+    grid-column: 1 / -1;
+}
+
+.team-video-card__header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 22px;
+}
+
+.team-video-card__icon {
+    display: grid;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    color: #fff;
+    background: var(--brand-navy);
+    border-radius: 14px;
+    font-size: 1.15rem;
+}
+
+.team-video-card__header h3 {
+    margin: 0 0 3px;
+    color: var(--brand-navy);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.team-video-card__header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.team-video-card__embed {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #101820;
+}
+
+.team-video-card__embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.team-video-card--product .team-video-card__embed {
+    aspect-ratio: 16 / 7.5;
+    max-height: 620px;
+}
+
+.team-video-card__placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: rgba(255, 255, 255, 0.78);
+    background: radial-gradient(ellipse at center, #243a4b, #101820 78%);
+}
+
+.team-video-card__placeholder i {
+    color: var(--primary-orange);
+    font-size: 2rem;
+}
+
+.team-video-card__placeholder p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.team-downloads {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-actions__platforms {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.hero-actions__platforms .team-downloads__button {
+    gap: 10px;
+    min-width: 184px;
+    min-height: 60px;
+    padding: 9px 13px;
+    border-radius: 13px;
+    box-shadow: 0 5px 16px rgba(8, 23, 35, 0.2);
+}
+
+.hero-actions__platforms .team-downloads__button:hover,
+.hero-actions__platforms .team-downloads__button:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 22px rgba(8, 23, 35, 0.28);
+}
+
+.hero-actions__platforms .team-downloads__button > i:first-child {
+    font-size: 1.55rem;
+}
+
+.hero-actions__platforms .team-downloads__button > i:last-child {
+    font-size: 0.95rem;
+}
+
+.hero-actions__platforms .team-downloads__button small {
+    font-size: 0.62rem;
+}
+
+.hero-actions__platforms .team-downloads__button strong {
+    font-size: 0.98rem;
+}
+
+.team-downloads__button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 238px;
+    min-height: 80px;
+    padding: 14px 19px;
+    color: #fff;
+    text-align: left;
+    text-decoration: none;
+    background: var(--brand-navy);
+    border: 1px solid var(--brand-navy);
+    border-radius: 18px;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.team-downloads__button:hover,
+.team-downloads__button:focus-visible {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(17, 36, 51, 0.2);
+}
+
+.team-downloads__button > i:first-child {
+    flex: 0 0 auto;
+    font-size: 2rem;
+}
+
+.team-downloads__button > i:last-child {
+    margin-left: auto;
+    opacity: 0.75;
+    font-size: 1.15rem;
+    transition: transform 0.22s ease;
+}
+
+.team-downloads__button:hover > i:last-child,
+.team-downloads__button:focus-visible > i:last-child {
+    transform: translate(2px, -2px);
+}
+
+.team-downloads__button span {
+    display: grid;
+    gap: 1px;
+}
+
+.team-downloads__button small {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.68rem;
+}
+
+.team-downloads__button strong {
+    font-size: 1.12rem;
+    line-height: 1.1;
+}
+
+.team-downloads__button--ios {
+    color: var(--brand-navy);
+    background: #fff;
+}
+
+.team-downloads__button--ios:hover,
+.team-downloads__button--ios:focus-visible {
+    color: var(--brand-navy);
+}
+
+.team-downloads__button--ios small {
+    color: #687584;
+}
+
+@media (max-width: 767px) {
+    .team-videos {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-top: 38px;
+    }
+
+    .team-video-card__header {
+        padding: 16px;
+    }
+
+    .team-video-card--product .team-video-card__embed {
+        aspect-ratio: 16 / 9;
+    }
+
+    .team-downloads {
+        flex-direction: column;
+        align-items: stretch;
+        margin-top: 24px;
+    }
+
+    .team-downloads__button {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .hero-actions__platforms {
+        width: auto;
+        flex-direction: row;
+        gap: 8px;
+    }
+
+    .hero-actions__platforms .team-downloads__button {
+        width: auto;
+        min-width: 0;
+        min-height: 56px;
+        padding: 8px 10px;
+    }
+
+    .hero-actions__platforms .team-downloads__button > i:first-child {
+        font-size: 1.3rem;
+    }
+
+    .hero-actions__platforms .team-downloads__button > i:last-child {
+        display: none;
+    }
+
+    .hero-actions__platforms .team-downloads__button small {
+        font-size: 0.56rem;
+    }
+
+    .hero-actions__platforms .team-downloads__button strong {
+        font-size: 0.88rem;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
